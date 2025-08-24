@@ -1,0 +1,20 @@
+[pxs_core]
+enable_profit_lock = true
+enable_loss_lock = true
+enable_smart_cooldown = true
+enable_emergency_stop = true
+
+[pxs_core.thresholds]
+profit_lock_take_pct = 0.35
+profit_lock_trailing_pct = 0.12
+loss_lock_pct = 0.08
+max_drawdown_pct = 0.18
+
+[pxs_core.cooldowns]
+base_ms = 12000
+cooldown_on_breach_ms = 45000
+cooldown_on_rug_signal_ms = 120000
+
+[pxs_core.rotation]
+respect_wallet_tiers = true
+force_big_on_high_liquidity = true

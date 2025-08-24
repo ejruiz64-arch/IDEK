@@ -1,0 +1,46 @@
+[rpc]
+endpoints = ["https://api.mainnet-beta.solana.com"]
+
+[telegram]
+bot_token = "8430782450:AAHclv2mhXhcHxBI2D_W3YzS83NXGif-Qds"
+authorized_users = [1647366426]
+
+[modes]
+paper_trade = true
+flash_mode  = true
+safe_mode   = true
+
+[risk]
+max_order_usd    = 50.0
+max_position_usd = 500.0
+
+[strategy]
+enabled = true
+symbol = "SOLUSDT"
+buy_qty = 1.0
+buy_price = 100.0
+sell_price = 105.0
+cooldown_secs = 1
+max_trades_per_day = 100
+
+[paper]
+ledger_path = "paper_ledger.csv"
+
+[notify]
+enabled = true
+on_fill = true
+on_breach = true
+primary_channel = "telegram"
+heartbeat_secs = 15     # L12
+tick_log_every = 5      # L12
+
+[compound]
+rebalance_interval_secs = 30
+compound_pct = 0.01
+max_compound_step_usd = 25.0
+
+[pxs_core]
+max_exposure_usd  = 1500.0
+daily_buy_cap_usd = 2000.0
+daily_sell_cap_usd = 2000.0
+profit_lock_pct   = 0.15

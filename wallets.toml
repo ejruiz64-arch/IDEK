@@ -1,0 +1,41 @@
+# L8 Hybrid Tiered Wallets (1 big + 5 small).
+[tiers.big]
+address = "WALLET_BIG_PUBLIC_KEY_HERE"
+label = "tier_big"
+weight = 5
+max_exposure_pct = 0.50
+
+[[tiers.small]]
+address = "WALLET_SMALL_1_PUBLIC_KEY_HERE"
+label = "tier_small_1"
+weight = 1
+max_exposure_pct = 0.10
+
+[[tiers.small]]
+address = "WALLET_SMALL_2_PUBLIC_KEY_HERE"
+label = "tier_small_2"
+weight = 1
+max_exposure_pct = 0.10
+
+[[tiers.small]]
+address = "WALLET_SMALL_3_PUBLIC_KEY_HERE"
+label = "tier_small_3"
+weight = 1
+max_exposure_pct = 0.10
+
+[[tiers.small]]
+address = "WALLET_SMALL_4_PUBLIC_KEY_HERE"
+label = "tier_small_4"
+weight = 1
+max_exposure_pct = 0.10
+
+[[tiers.small]]
+address = "WALLET_SMALL_5_PUBLIC_KEY_HERE"
+label = "tier_small_5"
+weight = 1
+max_exposure_pct = 0.10
+
+[rotation]
+mode = "hybrid"           # hybrid | round_robin | big_first | random_weighted
+interval_secs = 25
+randomize_offsets = true

@@ -1,0 +1,90 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build:release",
+      "type": "shell",
+      "command": "cargo build --release",
+      "problemMatcher": [
+        "$rustc"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "group": "build"
+    },
+    {
+      "label": "Omega: Paper (L11B)",
+      "type": "process",
+      "command": "${workspaceFolder}\\target\\release\\omega_sniper_x_fusion.exe",
+      "args": [
+        "--config",
+        "config\\config.toml",
+        "--interval-ms",
+        "1500",
+        "--max-backoff-ms",
+        "30000",
+        "daemon"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Omega: Aggressive (L11B)",
+      "type": "process",
+      "command": "${workspaceFolder}\\target\\release\\omega_sniper_x_fusion.exe",
+      "args": [
+        "--config",
+        "config\\config.aggressive.toml",
+        "--interval-ms",
+        "1500",
+        "--max-backoff-ms",
+        "30000",
+        "--profile",
+        "aggressive",
+        "daemon"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Omega: Kill",
+      "type": "shell",
+      "command": "taskkill /IM omega_sniper_x_fusion.exe /F",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "cargo clean",
+      "type": "shell",
+      "command": "cargo clean",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}

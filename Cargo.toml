@@ -1,0 +1,32 @@
+[package]
+name = "omega_sniper_x_fusion"
+version = "0.3.0"
+edition = "2021"
+authors = ["Dva.55 + Co-Engineer"]
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+tokio = { version = "1.39", features = ["rt-multi-thread", "macros", "signal"] }
+reqwest = { version = "0.11", default-features = false, features = ["json", "rustls-tls"] }
+solana-client = "=1.17.20"
+solana-sdk = "=1.17.20"
+openssl = "0.10"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+uuid = { version = "1", features = ["v4"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[patch.crates-io]
+solana_rbpf = { git = "https://github.com/solana-labs/rbpf", tag = "v0.8.0" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "z"
+
+[workspace]
+members = ["."]

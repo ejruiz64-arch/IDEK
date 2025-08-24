@@ -1,0 +1,57 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Omega: Daemon (AGGRESSIVE, L11B)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/target/release/omega_sniper_x_fusion.exe",
+      "args": [
+        "--config",
+        "config/config.aggressive.toml",
+        "--interval-ms",
+        "1500",
+        "--max-backoff-ms",
+        "30000",
+        "--profile",
+        "aggressive",
+        "daemon"
+      ],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "build:release",
+      "console": "integratedTerminal",
+      "stopAtEntry": false,
+      "environment": [
+        {
+          "name": "RUST_LOG",
+          "value": "info"
+        }
+      ]
+    },
+    {
+      "name": "Omega: Train (paper, L11B)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/target/release/omega_sniper_x_fusion.exe",
+      "args": [
+        "--config",
+        "config/config.toml",
+        "--interval-ms",
+        "1500",
+        "--max-backoff-ms",
+        "30000",
+        "train"
+      ],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "build:release",
+      "console": "integratedTerminal",
+      "stopAtEntry": false,
+      "environment": [
+        {
+          "name": "RUST_LOG",
+          "value": "info"
+        }
+      ]
+    }
+  ]
+}

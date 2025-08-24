@@ -1,0 +1,13 @@
+{
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "terminal.integrated.env.windows": {
+    "OPENSSL_DIR": "C:\\OpenSSL-Win64",
+    "OPENSSL_LIB_DIR": "C:\\OpenSSL-Win64\\lib",
+    "OPENSSL_INCLUDE_DIR": "C:\\OpenSSL-Win64\\include",
+    "PATH": "C:\\OpenSSL-Win64\\bin;${env:PATH}"
+  },
+  "files.watcherExclude": { "**/target/**": true },
+  "rust-analyzer.checkOnSave": true,
+  "rust-analyzer.check": { "command": "clippy" },
+  "rust-analyzer.procMacro": { "enable": true }
+}
